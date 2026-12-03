@@ -1,0 +1,223 @@
+/* 
+    SCSS from the Oral History as Data project
+*/
+
+.words {
+   @media screen and (max-width: 576px) {
+        min-width: 250px;
+    }
+}
+
+.toggle_int:hover {
+    color: pink
+}
+
+.toggle_int small {
+    font-size: 12px;
+}
+
+.featured .words {
+    background-color: aquamarine !important;
+    color: black !important;
+}
+
+.border-featured .words {
+    border-left: 1px solid black !important;
+    border-left-width: thick !important;
+    background-color: aquamarine !important;
+}
+
+.btn-outline-dark:hover {
+    background-color: #212529 !important;
+}
+
+.transcriptTitle {
+    cursor: pointer;
+}
+.tableTimestamp {
+    width:10%;
+    vertical-align:top;
+}
+
+// tab to show/hide  filters options for transcripts
+
+.filter-tab {
+    position: absolute;
+    bottom:-17px;
+    right: 0%;
+    transform: translateY(50%);    
+    border-radius: 0 0 5px 5px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+  }
+
+  .filter-tab:hover {
+    background-color: #0056b3;
+  }
+
+  #filters-search.retracted {
+    transform: translateY(-100%);
+    transition: all 0.5s ease;
+    #show-filters-text{
+        display:block;
+    }
+    #hide-filters-text{
+        display:none;
+    }
+  }
+
+  #filters-search {
+    transition: transform 0.5s ease;
+    #show-filters-text{
+        display:none;
+    }
+    #hide-filters-text{
+        display:block;
+    }
+}
+
+.timestamp-link{
+    color: #436a71 !important;
+    text-decoration: none !important;
+}
+
+.skip-link {
+    position: absolute;
+    background: white;
+    z-index: 1000;
+    border: 1px solid #333;
+    text-decoration: underline;
+  }
+  .skip-link:focus {
+    clip: auto;
+    height: auto;
+    width: auto;
+  }
+
+@media print {
+
+    html,
+    body {
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible;
+        display: block;
+        font-size: 11pt; // Standard readable print size
+        line-height: 1.4;
+    }
+
+    .transcript-content {
+        height: auto;
+        min-height: 5000px;
+        overflow: visible;
+        display: block;
+    }
+
+    // Hide timestamps completely in print
+    .timestamp {
+        display: none !important;
+    }
+
+    // Clean up container padding and borders
+    #contents-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+    }
+
+    // Remove Bootstrap row layout for print
+    .line.row {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-inside: avoid;
+        margin-bottom: 0.75em !important;
+    }
+
+    // Ensure paragraphs flow naturally
+    .words {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 0 0.5em 0 !important;
+    }
+
+    // Make speaker names stand out
+    .words .fw-bold {
+        font-weight: 700 !important;
+        display: inline !important;
+    }
+
+    // Hide visualization and filters
+    #colorViz,
+    .no-print,
+    .d-print-none {
+        display: none !important;
+    }
+
+}
+
+/* ---------- small screens ----------
+   The site title and the interview's button row are the two things that pushed
+   pages wider than a phone screen (sideways scrolling). Let both wrap instead. */
+
+@media (max-width: 991.98px) {
+    header .navbar > .container > h1 {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    header .navbar-brand {
+        white-space: normal;
+        margin-right: 0.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #transcript-metadata .btn-group.meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    /* buttons stand alone once they wrap, so give each its own rounded corners */
+    #transcript-metadata .btn-group.meta > .btn,
+    #transcript-metadata .btn-group.meta > .btn-group > .btn {
+        margin-left: 0;
+        border-radius: var(--bs-btn-border-radius);
+    }
+}
+
+/* long words or URLs in a transcript line wrap rather than widen the page */
+#contents-container .words {
+    overflow-wrap: anywhere;
+}
+
+/* sticky transcript search bar on phones (markup: _includes/transcript/item/filters.html):
+   one row of menu + search, and a small show/hide tab that covers less of the text */
+@media (max-width: 767.98px) {
+    #filters-search .filters,
+    #filters-search #quicksearch {
+        min-width: 0;
+        text-overflow: ellipsis;
+    }
+
+    #filters-search #goButton {
+        padding-left: 0.6rem !important;
+        padding-right: 0.6rem !important;
+    }
+
+    #filters-search .filter-tab {
+        width: auto;
+        bottom: -12px;
+        padding: 0.15rem 0.75rem !important;
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    #filters-search #linecount {
+        font-size: 0.85rem;
+    }
+}
